@@ -13,22 +13,42 @@ class Test(models.Model):
     duration = models.PositiveIntegerField(
         help_text="Durée du test en minutes"
     )
+    is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.title
 
 
+
 class Question(models.Model):
+
+    QUESTION_TYPES = [
+        ('cours', 'Question du cours'),
+        ('complementaire', 'Question complémentaire'),
+    ]
+
     test = models.ForeignKey(
         Test,
         on_delete=models.CASCADE,
         related_name='questions'
     )
+
     text = models.TextField()
+
+    question_type = models.CharField(
+        max_length=20,
+        choices=QUESTION_TYPES,
+        default='cours'
+    )
+
+    explanation = models.TextField(blank=True)
+
+    is_validated = models.BooleanField(default=False)
 
     def __str__(self):
         return self.text[:60]
+
 
 
 class Option(models.Model):

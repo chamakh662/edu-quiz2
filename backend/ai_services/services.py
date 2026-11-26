@@ -6,6 +6,10 @@ from google.genai import types
 
 
 def generate_questions_from_pdf(pdf_path, number_of_questions=10):
+    if not 1 <= number_of_questions <= 50:
+        raise ValueError(
+            "Le nombre de questions doit être entre 1 et 50."
+        )
 
     if not settings.GEMINI_API_KEY:
         raise ValueError("La clé API Gemini est introuvable.")
