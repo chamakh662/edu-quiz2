@@ -1,0 +1,183 @@
+
+.container {
+  width: 100%;
+  padding: 30px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.heading h1 {
+  color: #153e75;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #dbeafe;
+  color: #153e75;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.subjectList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subjectCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.subjectHeader {
+  width: 100%;
+  border: none;
+  background: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  color: #153e75;
+}
+
+.subjectHeader:hover {
+  background: #f8fafc;
+}
+
+.subjectInfo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.iconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subjectInfo h3 {
+  font-size: 16px;
+  color: #153e75;
+  margin-bottom: 5px;
+}
+
+.subjectInfo p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.chapterList {
+  border-top: 1px solid #e2e8f0;
+  padding: 18px 25px;
+  background: #f8fafc;
+}
+
+.chapter {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  color: #2563eb;
+}
+
+.chapter:last-child {
+  margin-bottom: 0;
+}
+
+.chapterInfo h4 {
+  color: #334155;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.chapterInfo a {
+  color: #2563eb;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chapterInfo a:hover {
+  text-decoration: underline;
+}
+
+.noPdf {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.noChapter,
+.message,
+.empty {
+  color: #64748b;
+  padding: 20px;
+  text-align: center;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #64748b;
+  padding: 20px;
+}
+
+.error {
+  color: #dc2626;
+  padding: 20px;
+}
+
+@media (max-width: 650px) {
+  .container {
+    padding: 18px;
+  }
+
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heading h1 {
+    font-size: 23px;
+  }
+
+  .subjectHeader {
+    padding: 15px;
+  }
+
+  .chapterList {
+    padding: 12px;
+  }
+}

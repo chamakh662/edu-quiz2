@@ -1,0 +1,180 @@
+
+.home {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #172554;
+}
+
+.header {
+  height: 62px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #e5eaf2;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #153e75;
+}
+
+.logo span {
+  font-size: 23px;
+}
+
+.logo strong {
+  display: block;
+  font-size: 17px;
+}
+
+.logo small {
+  display: block;
+  font-size: 9px;
+  color: #64748b;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 12px;
+}
+
+.user {
+  background: #eff6ff;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.content {
+  display: flex;
+  gap: 25px;
+  padding: 35px 6%;
+}
+
+.profile {
+  width: 250px;
+  min-width: 220px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.profile small {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.photo {
+  width: 75px;
+  height: 75px;
+  margin: 18px auto;
+  border-radius: 50%;
+  background: #e8effa;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+}
+
+.profile h3 {
+  font-size: 13px;
+}
+
+.profile p {
+  margin: 14px 0 5px;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.profile strong {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.profile hr {
+  margin-top: 18px;
+  border: 0;
+  border-top: 1px solid #e5eaf2;
+}
+
+.welcome {
+  flex: 1;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.welcome > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.cards article {
+  min-height: 145px;
+  padding: 20px;
+  border: 1px solid #e5eaf2;
+  background: white;
+  border-radius: 12px;
+}
+
+.cards article span {
+  font-size: 25px;
+}
+
+.cards h3 {
+  font-size: 13px;
+  margin: 12px 0 7px;
+}
+
+.cards p {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.participate {
+  display: block;
+  margin: 30px 0 0 auto;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 25px;
+}
+
+.home footer {
+  padding: 25px 6%;
+  color: #64748b;
+  font-size: 10px;
+}
+
+@media (max-width: 700px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

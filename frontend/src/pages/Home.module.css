@@ -1,0 +1,392 @@
+
+.home {
+  min-height: 100vh;
+  background: #f0f4fa;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header {
+  height: 72px;
+  padding: 0 5.5%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logoIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo h2 {
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.logo span {
+  color: #78869a;
+  font-size: 11px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navigation a {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+  padding: 10px 13px;
+  border-radius: 7px;
+}
+
+.navigation .activeLink {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.navigation .loginButton {
+  border: 1px solid #e2e8f0;
+  background: white;
+}
+
+.navigation .registerButton {
+  background: #2563eb;
+  color: white;
+}
+
+/* CONTENU */
+.main {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 32px 5.5%;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+/* CARTE ENSEIGNANTE */
+.teacherCard {
+  background: white;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.cardLabel {
+  display: block;
+  text-align: left;
+  color: #66758b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 12px;
+}
+
+.teacherCard h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.teacherRole {
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.separator {
+  height: 1px;
+  background: #dce4ef;
+  margin: 22px 0;
+}
+
+.contactItem {
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 20px;
+  color: #526987;
+}
+
+.contactItem div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contactItem span {
+  font-size: 11px;
+  color: #718096;
+}
+
+.contactItem strong {
+  font-size: 10px;
+  color: #172033;
+  overflow-wrap: anywhere;
+}
+
+/* ZONE PRINCIPALE */
+.content {
+  min-width: 0;
+}
+
+.introduction {
+  margin-bottom: 25px;
+}
+
+.introduction h1 {
+  font-size: 29px;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+.introduction p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #64748b;
+  max-width: 800px;
+}
+
+.selectionCard {
+  background: white;
+  border: 1px solid #dce4ef;
+  border-radius: 14px;
+  padding: 25px 24px;
+}
+
+.selectionCard h2 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.description {
+  font-size: 11px;
+  color: #718096;
+  margin-bottom: 22px;
+}
+
+.levelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.levelCard {
+  min-height: 83px;
+  padding: 17px 15px;
+  border: 1px solid #e1e6ed;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.levelCard:hover {
+  border-color: #93b4e8;
+  background: #f8fbff;
+}
+
+.levelCard.selected {
+  border: 1.5px solid #6d91c2;
+  background: #eff6ff;
+}
+
+.levelInformation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.levelInformation strong {
+  font-size: 14px;
+  color: #172033;
+}
+
+.selected .levelInformation strong {
+  color: #2563eb;
+}
+
+.levelInformation span {
+  font-size: 11px;
+  color: #718096;
+  line-height: 1.5;
+}
+
+.radio {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border: 2px solid #d4dbe5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected .radio {
+  border: 4px solid #2563eb;
+}
+
+.radioInner {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+}
+
+/* BAS DE LA CARTE */
+.bottomSection {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 22px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.selectionInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #55749e;
+  font-size: 11px;
+}
+
+.participateButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.participateButton:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.participateButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message,
+.error {
+  font-size: 13px;
+  margin: 25px 0;
+}
+
+.error {
+  color: #dc2626;
+}
+
+/* FOOTER */
+.footer {
+  max-width: 1450px;
+  margin: 12px auto 0;
+  padding: 10px 5.5% 25px;
+  color: #8491a3;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .teacherCard {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: auto;
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .navigation a {
+    font-size: 11px;
+    padding: 8px;
+  }
+
+  .main {
+    padding: 22px 5%;
+  }
+
+  .introduction h1 {
+    font-size: 23px;
+  }
+
+  .levelGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomSection {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .participateButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

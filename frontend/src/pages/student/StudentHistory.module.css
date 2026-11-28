@@ -1,0 +1,288 @@
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 30px 50px;
+  color: #153e75;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.heading h1 {
+  font-size: 29px;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.headingIcon,
+.summaryIcon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 23px;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  margin-bottom: 35px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.summary span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.summary h2 {
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+.historySection {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.sectionHeading {
+  margin-bottom: 24px;
+}
+
+.sectionHeading h2 {
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.sectionHeading p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.historyCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  transition: 0.2s;
+}
+
+.historyCard:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.07);
+}
+
+.testInfo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.testIcon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testText h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: #1e3a8a;
+}
+
+.testText p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.resultInfo {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.answers {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.score {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.good {
+  color: #16a34a;
+}
+
+.average {
+  color: #d97706;
+}
+
+.low {
+  color: #dc2626;
+}
+
+.detailsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.detailsButton:hover {
+  background: #153e75;
+  transform: translateY(-1px);
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 20px;
+  color: #64748b;
+}
+
+.empty svg {
+  color: #93c5fd;
+  margin-bottom: 15px;
+}
+
+.empty h3 {
+  color: #153e75;
+  margin-bottom: 9px;
+}
+
+.empty p {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.empty button,
+.error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.message {
+  padding: 50px;
+  text-align: center;
+  color: #64748b;
+}
+
+.error {
+  margin: 35px;
+  padding: 25px;
+  text-align: center;
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 12px;
+}
+
+.error button {
+  margin-top: 15px;
+}
+
+@media (max-width: 850px) {
+  .historyCard {
+    flex-wrap: wrap;
+  }
+
+  .resultInfo {
+    margin-left: 60px;
+  }
+
+  .detailsButton {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 25px 15px;
+  }
+
+  .heading h1 {
+    font-size: 23px;
+  }
+
+  .historySection {
+    padding: 17px;
+  }
+
+  .historyCard {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resultInfo {
+    margin-left: 60px;
+    text-align: left;
+  }
+
+  .detailsButton {
+    margin-left: 0;
+    width: 100%;
+  }
+}

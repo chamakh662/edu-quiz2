@@ -1,7 +1,7 @@
 
 from django.db import models
 from django.contrib.auth.models import AbstractUser, BaseUserManager
-
+from academics.models import Level
 
 class UserManager(BaseUserManager):
     use_in_migrations = True
@@ -34,6 +34,13 @@ class User(AbstractUser):
     username = None
 
     email = models.EmailField(unique=True)
+    level = models.ForeignKey(
+        Level,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='students'
+    )
 
     ROLE_CHOICES = [
         ('ETUDIANT', 'Étudiant'),

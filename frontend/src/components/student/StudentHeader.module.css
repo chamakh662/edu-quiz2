@@ -1,0 +1,188 @@
+
+.header {
+  min-height: 76px;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 42px;
+  height: 42px;
+  background: #2563eb;
+  color: white;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoText h2 {
+  color: #153e75;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+.logoText h2 span {
+  color: #3b82f6;
+}
+
+.logoText p {
+  color: #718096;
+  font-size: 10px;
+}
+
+/* NAVIGATION */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 11px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.navLink:hover {
+  color: #2563eb;
+  background: #f1f6ff;
+}
+
+.active {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* PROFIL */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userInfo strong {
+  color: #172033;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.userInfo span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.logoutButton {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.logoutButton:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 14px 3%;
+    gap: 14px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 3px;
+  }
+}
+
+@media (max-width: 550px) {
+  .logoText p {
+    display: none;
+  }
+
+  .logoText h2 {
+    font-size: 18px;
+  }
+
+  .userInfo {
+    display: none;
+  }
+
+  .navLink {
+    font-size: 11px;
+    padding: 9px;
+  }
+}
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  min-width: 0;
+}
+
+.profileButton:hover .userInfo strong {
+  color: #2563EB;
+}
+
+.userInfo strong {
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .profileButton .userInfo {
+    display: none;
+  }
+}

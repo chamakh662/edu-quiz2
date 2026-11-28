@@ -1,0 +1,34 @@
+
+.layout {
+  min-height: 100vh;
+  background: #f0f4fa;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 28px 4.5%;
+  flex: 1;
+}
+
+.footer {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 12px 4.5% 24px;
+  color: #718096;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .content {
+    padding: 20px 15px;
+  }
+
+  .footer {
+    padding: 12px 15px 20px;
+  }
+}

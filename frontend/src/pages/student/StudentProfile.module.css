@@ -1,0 +1,289 @@
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 25px;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  color: #153E75;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.profileCard {
+  background: linear-gradient(135deg, #153E75, #2563EB);
+  border-radius: 18px;
+  padding: 35px 25px;
+  text-align: center;
+  color: white;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px rgba(21, 62, 117, 0.12);
+}
+
+.avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+}
+
+.profileCard h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.email {
+  color: #DBEAFE;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.role {
+  display: inline-block;
+  background: white;
+  color: #153E75;
+  padding: 6px 17px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.infoCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.infoCard h3 {
+  color: #153E75;
+  font-size: 19px;
+  margin: 0;
+}
+
+.editButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EFF6FF;
+  color: #2563EB;
+  border: 1px solid #DBEAFE;
+  border-radius: 9px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.editButton:hover {
+  background: #DBEAFE;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EFF6FF;
+  color: #2563EB;
+  border-radius: 12px;
+}
+
+.infoRow div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.infoRow span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.infoRow strong {
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: white;
+  transition: 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.saveButton,
+.cancelButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.saveButton {
+  background: #2563EB;
+  color: white;
+}
+
+.saveButton:hover {
+  background: #153E75;
+}
+
+.cancelButton {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.cancelButton:hover {
+  background: #e2e8f0;
+}
+
+.saveButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 9px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.errorMessage {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.message,
+.error {
+  padding: 50px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.error {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 25px 15px;
+  }
+
+  .infoCard {
+    padding: 20px 15px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .cardHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .formActions {
+    flex-direction: column;
+  }
+
+  .saveButton,
+  .cancelButton {
+    width: 100%;
+  }
+}
