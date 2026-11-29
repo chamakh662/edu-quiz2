@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv()
+load_dotenv(BASE_DIR / '.env')
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
 
 MEDIA_URL = '/media/'
@@ -20,7 +20,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-(n5agp*4*vamh(c5fca26qnd^lmwpdv7-dqap*t*5ao(n)y7vl'
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-only')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

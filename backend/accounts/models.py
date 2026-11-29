@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from academics.models import Level
@@ -20,6 +19,7 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
+        extra_fields.setdefault("is_validated", True)
 
         if extra_fields.get("is_staff") is not True:
             raise ValueError("Un superutilisateur doit avoir is_staff=True")
@@ -51,6 +51,11 @@ class User(AbstractUser):
         max_length=20,
         choices=ROLE_CHOICES,
         default='ETUDIANT'
+    )
+
+    is_validated = models.BooleanField(
+        default=False,
+        help_text="Compte étudiant validé par l'enseignante.",
     )
 
     objects = UserManager()

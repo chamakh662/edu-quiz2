@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -17,6 +16,18 @@ import StudentResults from './pages/student/StudentResults'
 import StudentHistory from './pages/student/StudentHistory'
 import StudentAttemptResult from './pages/student/StudentAttemptResult'
 import StudentProfile from './pages/student/StudentProfile'
+import RequireRole from './components/common/RequireRole'
+import TeacherLayout from './components/teacher/TeacherLayout'
+import TeacherDashboard from './pages/teacher/TeacherDashboard'
+import TeacherCourses from './pages/teacher/TeacherCourses'
+import TeacherImportChapter from './pages/teacher/TeacherImportChapter'
+import TeacherStudents from './pages/teacher/TeacherStudents'
+import TeacherProfile from './pages/teacher/TeacherProfile'
+import TeacherGenerate from './pages/teacher/TeacherGenerate'
+import TeacherTests from './pages/teacher/TeacherTests'
+import TeacherQuestions from './pages/teacher/TeacherQuestions'
+import TeacherAttemptDetail from './pages/teacher/TeacherAttemptDetail'
+import TeacherResults from './pages/teacher/TeacherResults'
 
 
 function PlaceholderPage({ title }) {
@@ -32,7 +43,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         
-        <Route path="/student" element={<StudentLayout />}>
+        <Route path="/student" element={<RequireRole role="ETUDIANT"><StudentLayout /></RequireRole>}>
           <Route index element={<StudentDashboard />} />
           <Route path="subjects" element={<StudentSubjects />} />
           <Route path="tests" element={<StudentTests />} />
@@ -42,6 +53,19 @@ function App() {
           <Route path="history" element={<StudentHistory />} />
           <Route path="history/:attemptId" element={<StudentAttemptResult />} />
           <Route path="profile" element={<StudentProfile />} />
+        </Route>
+
+        <Route path="/teacher" element={<RequireRole role="ENSEIGNANTE"><TeacherLayout /></RequireRole>}>
+          <Route index element={<TeacherDashboard />} />
+          <Route path="courses" element={<TeacherCourses />} />
+          <Route path="profile" element={<TeacherProfile />} />
+          <Route path="students" element={<TeacherStudents />} />
+          <Route path="import" element={<TeacherImportChapter />} />
+          <Route path="generate" element={<TeacherGenerate />} />
+          <Route path="tests" element={<TeacherTests />} />
+          <Route path="tests/:testId" element={<TeacherQuestions />} />
+          <Route path="results" element={<TeacherResults />} />
+          <Route path="results/:attemptId" element={<TeacherAttemptDetail />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />

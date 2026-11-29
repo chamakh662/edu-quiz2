@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 from django.db import transaction
@@ -38,6 +37,13 @@ def start_test(request, test_id):
         return Response(
             {"error": "Seuls les étudiants peuvent commencer un test."},
             status=status.HTTP_403_FORBIDDEN
+        )
+
+    # Vérifier que le test appartient au niveau de l'étudiant
+    if test.chapter.subject.level_id != request.user.level_id:
+        return Response(
+            {"error": "Ce test n'est pas disponible pour votre niveau."},
+            status=status.HTTP_404_NOT_FOUND
         )
 
     # Vérifier si une tentative existe déjà

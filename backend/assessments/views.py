@@ -1,4 +1,3 @@
-
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -14,6 +13,10 @@ def get_published_tests(request):
     tests = Test.objects.filter(is_published=True).select_related(
         'chapter'
     )
+
+    # Un étudiant ne voit que les tests de son niveau
+    if request.user.role == 'ETUDIANT':
+        tests = tests.filter(chapter__subject__level_id=request.user.level_id)
 
     data = []
 
@@ -32,11 +35,14 @@ def get_published_tests(request):
 @permission_classes([IsAuthenticated])
 def get_test_details(request, test_id):
 
+    filters = {'id': test_id, 'is_published': True}
+
+    # Un étudiant ne peut ouvrir que les tests de son niveau
+    if request.user.role == 'ETUDIANT':
+        filters['chapter__subject__level_id'] = request.user.level_id
+
     try:
-        test = Test.objects.get(
-            id=test_id,
-            is_published=True
-        )
+        test = Test.objects.get(**filters)
     except Test.DoesNotExist:
         return Response(
             {"error": "Test introuvable ou non publié."},

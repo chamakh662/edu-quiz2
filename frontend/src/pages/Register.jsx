@@ -1,6 +1,5 @@
-
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import AuthModal from '../components/common/AuthModal'
 import PrimaryButton from '../components/common/PrimaryButton'
 import AuthBackground from '../components/layout/AuthBackground'
@@ -9,6 +8,10 @@ import api from '../services/api'
 
 function Register() {
   const navigate = useNavigate()
+
+  const location = useLocation()
+
+  const levelId = location.state?.levelId
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -30,6 +33,11 @@ function Register() {
       alert('Le mot de passe doit contenir au moins 8 caractères.')
       return
     }
+    if (!levelId) {
+  alert('Veuillez sélectionner votre niveau avant de vous inscrire.')
+  navigate('/')
+  return
+}
 
     setLoading(true)
 
@@ -40,21 +48,21 @@ function Register() {
         email: email.trim(),
         password,
         role: 'ETUDIANT',
-        level: 3
+        level: levelId
       })
 
-      alert('Compte créé avec succès !')
+      alert("Compte créé ! Votre inscription doit être validée par l'enseignante avant que vous puissiez vous connecter.")
       navigate('/login')
 
     } catch (error) {
       console.error('Erreur inscription :', error.response?.data)
 
       const errors = error.response?.data
-      alert(
-        errors
-          ? JSON.stringify(errors)
+      const message =
+        errors && typeof errors === 'object'
+          ? Object.values(errors).flat().join('\n')
           : 'Une erreur est survenue pendant l’inscription.'
-      )
+      alert(message)
     } finally {
       setLoading(false)
     }

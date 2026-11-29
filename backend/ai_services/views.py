@@ -1,4 +1,3 @@
-
 from rest_framework.decorators import api_view, permission_classes
 from django.db import transaction
 from rest_framework.response import Response
@@ -91,7 +90,22 @@ def generate_questions_view(request):
             status=400
         )
 
-    # 4. Générer et enregistrer les questions
+    # 4. Durée du test en minutes (30 par défaut)
+    try:
+        duration = int(request.data.get('duration', 30))
+    except (TypeError, ValueError):
+        return Response(
+            {"error": "La durée doit être un nombre entier de minutes."},
+            status=400
+        )
+
+    if not 1 <= duration <= 600:
+        return Response(
+            {"error": "La durée doit être comprise entre 1 et 600 minutes."},
+            status=400
+        )
+
+    # 5. Générer et enregistrer les questions
     try:
         result = generate_questions_from_pdf(
             chapter.course_pdf.path,
@@ -102,7 +116,7 @@ def generate_questions_view(request):
         test = Test.objects.create(
             title=f"Questions générées - {chapter.title}",
             chapter=chapter,
-            duration=30
+            duration=duration
         )
 
         saved_questions = []

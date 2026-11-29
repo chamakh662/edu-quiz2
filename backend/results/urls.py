@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import start_test, submit_test, get_test_result, get_student_history
-
+from .teacher_views import teacher_results, teacher_attempt_detail
 urlpatterns = [
     path(
         'tests/<int:test_id>/start/',
@@ -22,4 +22,6 @@ urlpatterns = [
         get_student_history,
         name='get_student_history'
     ),
+    path('teacher/results/', teacher_results, name='teacher_results'),
+    path('teacher/attempts/<int:attempt_id>/', teacher_attempt_detail, name='teacher_attempt_detail'),
 ]
