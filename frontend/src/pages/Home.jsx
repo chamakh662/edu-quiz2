@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -85,10 +84,18 @@ function Home() {
         <nav className={styles.navigation}>
           <Link to="/" className={styles.activeLink}>Accueil</Link>
           <a href="#about">À propos</a>
-          <Link to="/login" className={styles.loginButton}>
+          <Link
+            to="/login"
+            state={selectedLevel ? { levelId: selectedLevel.id, levelName: selectedLevel.name } : undefined}
+            className={styles.loginButton}
+          >
             Se connecter
           </Link>
-          <Link to="/register" className={styles.registerButton}>
+          <Link
+            to="/register"
+            state={selectedLevel ? { levelId: selectedLevel.id, levelName: selectedLevel.name } : undefined}
+            className={styles.registerButton}
+          >
             Créer un compte
           </Link>
         </nav>
@@ -101,9 +108,9 @@ function Home() {
         <aside className={styles.teacherCard}>
           <span className={styles.cardLabel}>VOTRE ENSEIGNANTE</span>
 
-          <div className={styles.avatar}>NE</div>
+          <div className={styles.avatar}>CHJ</div>
 
-          <h3>Nom de l'enseignante</h3>
+          <h3>Chadia Jarray</h3>
           <p className={styles.teacherRole}>
             Enseignante universitaire et administratrice
           </p>
@@ -114,7 +121,7 @@ function Home() {
             <Mail size={19} />
             <div>
               <span>E-mail</span>
-              <strong>enseignante@universite.example</strong>
+              <strong>chadia.jarray189@gmail.com</strong>
             </div>
           </div>
 
@@ -122,7 +129,7 @@ function Home() {
             <Phone size={19} />
             <div>
               <span>Téléphone</span>
-              <strong>00 00 00 00 00</strong>
+              <strong>99075345</strong>
             </div>
           </div>
         </aside>

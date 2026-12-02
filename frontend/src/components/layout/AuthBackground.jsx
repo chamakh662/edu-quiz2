@@ -27,9 +27,9 @@ function AuthBackground() {
           <p>Enseignante universitaire et administratrice</p>
           <hr />
           <p>✉ Email</p>
-          <strong>enseignante@universite.tn</strong>
+          <strong>chadia.jarray189@gmail.com</strong>
           <p>☎ Téléphone</p>
-          <strong>+216 00 00 00 00</strong>
+          <strong>99045678</strong>
         </aside>
 
         <section className={styles.welcome}>

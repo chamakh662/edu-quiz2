@@ -8,6 +8,8 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import StudentTest from './pages/student/StudentTest'
 import Register from './pages/Register'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import StudentLayout from './components/student/StudentLayout'
 import StudentDashboard from './pages/student/StudentDashboard'
 import StudentSubjects from './pages/student/StudentSubjects'
@@ -42,6 +44,8 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
         
         <Route path="/student" element={<RequireRole role="ETUDIANT"><StudentLayout /></RequireRole>}>
           <Route index element={<StudentDashboard />} />

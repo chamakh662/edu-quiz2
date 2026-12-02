@@ -152,7 +152,7 @@ function Register() {
             Déjà inscrit ?
             <button
               type="button"
-              onClick={() => navigate('/login')}
+              onClick={() => navigate('/login', { state: location.state })}
             >
               Se connecter
             </button>

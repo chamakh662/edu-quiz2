@@ -1,6 +1,5 @@
-
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import AuthModal from '../components/common/AuthModal'
 import PrimaryButton from '../components/common/PrimaryButton'
 import AuthBackground from '../components/layout/AuthBackground'
@@ -8,44 +7,89 @@ import styles from './Auth.module.css'
 import api from '../services/api'
 function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [role, setRole] = useState('ETUDIANT')
+  // Niveau choisi sur la page d'accueil (transmis via navigate/Link state)
+  const levelId = location.state?.levelId
+  const levelName = location.state?.levelName
+  const [errorMsg, setErrorMsg] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
 
+  function clearSession() {
+    localStorage.removeItem('access_token')
+    localStorage.removeItem('refresh_token')
+    localStorage.removeItem('user')
+  }
+
   async function handleSubmit(e) {
-  e.preventDefault()
+    e.preventDefault()
+    setErrorMsg('')
 
-  try {
-    const response = await api.post('auth/login/', {
-      email,
-      password,
-    })
-
-    localStorage.setItem('access_token', response.data.access)
-    localStorage.setItem('refresh_token', response.data.refresh)
-
-    const userResponse = await api.get('auth/me/')
-
-    localStorage.setItem('user', JSON.stringify(userResponse.data))
-
-    alert('Connexion réussie !')
-
-    if (userResponse.data.role === 'ENSEIGNANTE') {
-      navigate('/teacher')
-    } else {
-      navigate('/student')
+    // L'étudiant DOIT choisir son niveau avant de se connecter
+    if (role === 'ETUDIANT' && !levelId) {
+      alert("Veuillez d'abord sélectionner votre niveau sur la page d'accueil.")
+      navigate('/')
+      return
     }
 
-  } catch (error) {
-  console.log('Erreur complète :', error)
-  console.log('Réponse Django :', error.response?.data)
-  console.log('Code HTTP :', error.response?.status)
+    try {
+      const response = await api.post('auth/login/', {
+        email,
+        password,
+        role,
+        ...(role === 'ETUDIANT' ? { level: levelId } : {}),
+      })
 
-  alert(JSON.stringify(error.response?.data || error.message))
-}
-}
+      localStorage.setItem('access_token', response.data.access)
+      localStorage.setItem('refresh_token', response.data.refresh)
+
+      const userResponse = await api.get('auth/me/')
+      const user = userResponse.data
+
+      // 1) Le rôle choisi doit correspondre au vrai rôle du compte
+      if (user.role !== role) {
+        clearSession()
+        setErrorMsg(
+          role === 'ETUDIANT'
+            ? "Ce compte n'est pas un compte étudiant."
+            : "Ce compte n'est pas un compte enseignante."
+        )
+        return
+      }
+
+      // 2) Pour un étudiant : le niveau choisi doit être SON niveau
+      if (user.role === 'ETUDIANT') {
+        const userLevelId = user.level?.id ?? user.level   // id ou objet selon le serializer
+        const sameLevel =
+          userLevelId != null
+            ? String(userLevelId) === String(levelId)
+            : levelName === user.level_name
+
+        if (!sameLevel) {
+          clearSession()
+          setErrorMsg("Le niveau sélectionné ne correspond pas à votre niveau d'inscription.")
+          return
+        }
+      }
+
+      localStorage.setItem('user', JSON.stringify(user))
+      navigate(user.role === 'ENSEIGNANTE' ? '/teacher' : '/student')
+    } catch (error) {
+      clearSession()
+      console.log('Login error:', error.response?.status, error.response?.data)
+      const data = error.response?.data
+      setErrorMsg(
+        data?.detail ||
+        (data && typeof data === 'object'
+          ? Object.entries(data).map(([k, v]) => `${k}: ${[].concat(v).join(' ')}`).join(' | ')
+          : null) ||
+        'Erreur de connexion.'
+      )
+    }
+  }
 
   return (
     <>
@@ -77,6 +121,13 @@ function Login() {
             </button>
           </div>
 
+          {role === 'ETUDIANT' && levelName && (
+            <p style={{ margin: '4px 0', fontSize: '0.9rem' }}>
+              Niveau sélectionné : <strong>{levelName}</strong>{' '}
+              <a href="/" onClick={(e) => { e.preventDefault(); navigate('/') }}>Changer</a>
+            </p>
+          )}
+
           <label htmlFor="email">Adresse e-mail</label>
           <input
             id="email"
@@ -105,8 +156,22 @@ function Login() {
             </button>
           </div>
 
+          {errorMsg && (
+            <p role="alert" style={{ color: '#d93025', fontSize: '0.9rem', margin: '4px 0' }}>
+              {errorMsg}
+            </p>
+          )}
+
           <div className={styles.forgot}>
-            <a href="#forgot">Mot de passe oublié ?</a>
+            <a
+              href="/forgot-password"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/forgot-password', { state: location.state })
+              }}
+            >
+              Mot de passe oublié ?
+            </a>
           </div>
 
           <PrimaryButton type="submit">
@@ -114,7 +179,7 @@ function Login() {
           </PrimaryButton>
 
           <div className={styles.registerButton}>
-            <PrimaryButton onClick={() => navigate('/register')}>
+            <PrimaryButton onClick={() => navigate('/register', { state: location.state })}>
               S'inscrire
             </PrimaryButton>
           </div>
