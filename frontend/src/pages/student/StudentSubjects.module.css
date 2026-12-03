@@ -1,4 +1,3 @@
-
 .container {
   width: 100%;
   padding: 30px;
@@ -130,6 +129,36 @@
 
 .chapterInfo a:hover {
   text-decoration: underline;
+}
+
+.chapterActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.downloadBtn:hover {
+  background: #1d4ed8;
+}
+
+.downloadBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .noPdf {

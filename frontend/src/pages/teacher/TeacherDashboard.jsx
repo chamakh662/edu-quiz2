@@ -54,7 +54,7 @@ function TeacherDashboard() {
           <h3>Tests récents</h3>
           {tests.length === 0 && <div className={styles.empty}>Aucun test pour le moment.</div>}
           {tests.slice(0, 5).map((t) => (
-            <Link key={t.id} to={`/teacher/tests/${t.id}`} style={{ textDecoration: 'none' }}>
+            <Link key={t.id} to={`/teacher/tests/${t.id}`} className="no-underline">
               <div className={styles.row}>
                 <span>{t.title}</span>
                 <span className={`${styles.badge} ${t.is_published ? styles.ok : styles.warn}`}>
@@ -67,7 +67,7 @@ function TeacherDashboard() {
 
         <div className={styles.card}>
           <h3>Actions rapides</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="flex flex-col gap-2.5">
             <Link to="/teacher/generate" className={styles.btn}><Sparkles size={16} /> Générer des questions avec l'IA</Link>
             <Link to="/teacher/courses" className={`${styles.btn} ${styles.btnGhost}`}><BookOpen size={16} /> Gérer matières et chapitres</Link>
             <Link to="/teacher/results" className={`${styles.btn} ${styles.btnGhost}`}><BarChart3 size={16} /> Voir les résultats</Link>

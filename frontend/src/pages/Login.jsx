@@ -10,9 +10,6 @@ function Login() {
   const location = useLocation()
 
   const [role, setRole] = useState('ETUDIANT')
-  // Niveau choisi sur la page d'accueil (transmis via navigate/Link state)
-  const levelId = location.state?.levelId
-  const levelName = location.state?.levelName
   const [errorMsg, setErrorMsg] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -28,19 +25,11 @@ function Login() {
     e.preventDefault()
     setErrorMsg('')
 
-    // L'étudiant DOIT choisir son niveau avant de se connecter
-    if (role === 'ETUDIANT' && !levelId) {
-      alert("Veuillez d'abord sélectionner votre niveau sur la page d'accueil.")
-      navigate('/')
-      return
-    }
-
     try {
       const response = await api.post('auth/login/', {
         email,
         password,
         role,
-        ...(role === 'ETUDIANT' ? { level: levelId } : {}),
       })
 
       localStorage.setItem('access_token', response.data.access)
@@ -49,7 +38,7 @@ function Login() {
       const userResponse = await api.get('auth/me/')
       const user = userResponse.data
 
-      // 1) Le rôle choisi doit correspondre au vrai rôle du compte
+      // Le rôle choisi doit correspondre au vrai rôle du compte
       if (user.role !== role) {
         clearSession()
         setErrorMsg(
@@ -60,26 +49,10 @@ function Login() {
         return
       }
 
-      // 2) Pour un étudiant : le niveau choisi doit être SON niveau
-      if (user.role === 'ETUDIANT') {
-        const userLevelId = user.level?.id ?? user.level   // id ou objet selon le serializer
-        const sameLevel =
-          userLevelId != null
-            ? String(userLevelId) === String(levelId)
-            : levelName === user.level_name
-
-        if (!sameLevel) {
-          clearSession()
-          setErrorMsg("Le niveau sélectionné ne correspond pas à votre niveau d'inscription.")
-          return
-        }
-      }
-
       localStorage.setItem('user', JSON.stringify(user))
       navigate(user.role === 'ENSEIGNANTE' ? '/teacher' : '/student')
     } catch (error) {
       clearSession()
-      console.log('Login error:', error.response?.status, error.response?.data)
       const data = error.response?.data
       setErrorMsg(
         data?.detail ||
@@ -121,13 +94,6 @@ function Login() {
             </button>
           </div>
 
-          {role === 'ETUDIANT' && levelName && (
-            <p style={{ margin: '4px 0', fontSize: '0.9rem' }}>
-              Niveau sélectionné : <strong>{levelName}</strong>{' '}
-              <a href="/" onClick={(e) => { e.preventDefault(); navigate('/') }}>Changer</a>
-            </p>
-          )}
-
           <label htmlFor="email">Adresse e-mail</label>
           <input
             id="email"
@@ -157,7 +123,7 @@ function Login() {
           </div>
 
           {errorMsg && (
-            <p role="alert" style={{ color: '#d93025', fontSize: '0.9rem', margin: '4px 0' }}>
+            <p role="alert" className="text-[#d93025] text-[0.9rem] my-1">
               {errorMsg}
             </p>
           )}
@@ -179,7 +145,11 @@ function Login() {
           </PrimaryButton>
 
           <div className={styles.registerButton}>
-            <PrimaryButton onClick={() => navigate('/register', { state: location.state })}>
+            <PrimaryButton onClick={() =>
+                location.state?.levelId
+                  ? navigate('/register', { state: location.state })
+                  : navigate('/')
+              }>
               S'inscrire
             </PrimaryButton>
           </div>

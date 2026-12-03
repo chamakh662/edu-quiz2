@@ -1,5 +1,8 @@
-
+from django.http import FileResponse, Http404
+from django.utils.text import slugify
 from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from .models import Level, Subject, Chapter
 from .serializers import (
     LevelSerializer,
@@ -79,3 +82,27 @@ class ChapterViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(subject_id=subject_id)
 
         return queryset
+
+    @action(detail=True, methods=['get'], url_path='download',
+            permission_classes=[IsAuthenticated])
+    def download(self, request, pk=None):
+        """GET /api/academics/chapters/<id>/download/
+        Télécharge le PDF du chapitre. get_object() réutilise get_queryset() :
+        un étudiant ne peut télécharger que les cours de SON niveau."""
+        chapter = self.get_object()
+
+        if not chapter.course_pdf:
+            raise Http404("Aucun PDF pour ce chapitre.")
+
+        try:
+            pdf_file = chapter.course_pdf.open('rb')
+        except FileNotFoundError:
+            raise Http404("Fichier introuvable sur le serveur.")
+
+        filename = f"{slugify(chapter.title) or 'cours'}.pdf"
+        return FileResponse(
+            pdf_file,
+            as_attachment=True,
+            filename=filename,
+            content_type='application/pdf',
+        )

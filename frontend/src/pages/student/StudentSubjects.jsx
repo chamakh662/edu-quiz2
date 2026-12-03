@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from 'react'
 import {
   BookOpen,
   ChevronDown,
   ChevronUp,
+  Download,
   FileText,
   LoaderCircle
 } from 'lucide-react'
@@ -17,6 +17,8 @@ function StudentSubjects() {
   const [expandedSubject, setExpandedSubject] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [downloadingId, setDownloadingId] = useState(null)
+  const [downloadError, setDownloadError] = useState('')
 
   useEffect(() => {
     const fetchSubjects = async () => {
@@ -67,6 +69,36 @@ function StudentSubjects() {
     }
   }
 
+  // Télécharge le PDF via l'API (avec le token), puis déclenche l'enregistrement
+  const handleDownload = async (chapter) => {
+    setDownloadError('')
+    setDownloadingId(chapter.id)
+
+    try {
+      const response = await api.get(
+        `academics/chapters/${chapter.id}/download/`,
+        { responseType: 'blob' }
+      )
+
+      const blob = new Blob([response.data], { type: 'application/pdf' })
+      const url = window.URL.createObjectURL(blob)
+
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${chapter.title.replace(/[\\/:*?"<>|]/g, '-')}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.URL.revokeObjectURL(url)
+    } catch (err) {
+      setDownloadError(
+        `Impossible de télécharger le cours « ${chapter.title} ».`
+      )
+    } finally {
+      setDownloadingId(null)
+    }
+  }
+
   if (loading) {
     return <div className={styles.message}>Chargement des matières...</div>
   }
@@ -88,6 +120,10 @@ function StudentSubjects() {
           <span>{subjects.length} matières</span>
         </div>
       </div>
+
+      {downloadError && (
+        <div className={styles.error} role="alert">{downloadError}</div>
+      )}
 
       {subjects.length === 0 ? (
         <div className={styles.empty}>
@@ -140,13 +176,31 @@ function StudentSubjects() {
                           <h4>{chapter.title}</h4>
 
                           {chapter.course_pdf ? (
-                            <a
-                              href={chapter.course_pdf}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              Consulter le cours PDF
-                            </a>
+                            <div className={styles.chapterActions}>
+                              <a
+                                href={chapter.course_pdf}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                Consulter le cours PDF
+                              </a>
+
+                              <button
+                                type="button"
+                                className={styles.downloadBtn}
+                                onClick={() => handleDownload(chapter)}
+                                disabled={downloadingId === chapter.id}
+                              >
+                                {downloadingId === chapter.id ? (
+                                  <LoaderCircle size={15} />
+                                ) : (
+                                  <Download size={15} />
+                                )}
+                                {downloadingId === chapter.id
+                                  ? 'Téléchargement...'
+                                  : 'Télécharger'}
+                              </button>
+                            </div>
                           ) : (
                             <span className={styles.noPdf}>
                               Aucun PDF disponible

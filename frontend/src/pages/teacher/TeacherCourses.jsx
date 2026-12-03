@@ -144,11 +144,11 @@ function TeacherCourses() {
           {subjectId && chapters.length === 0 && <div className={styles.empty}>Aucun chapitre.</div>}
           {chapters.map((c) => (
             <div key={c.id} className={row(chapter.id === c.id)}>
-              <span style={{ flex: 1, minWidth: 0 }}>
+              <span className="flex-1 min-w-0">
                 {c.title}
                 <br />
                 {c.course_pdf
-                  ? <a href={c.course_pdf.startsWith('http') ? c.course_pdf : MEDIA + c.course_pdf} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: '#2563eb' }}><FileText size={11} /> PDF</a>
+                  ? <a href={c.course_pdf.startsWith('http') ? c.course_pdf : MEDIA + c.course_pdf} target="_blank" rel="noreferrer" className="text-[11px] text-blue-600"><FileText size={11} /> PDF</a>
                   : <span className={`${styles.badge} ${styles.warn}`}>Sans PDF</span>}
               </span>
               <Actions onEdit={() => setChapter({ id: c.id, title: c.title, file: null })} onDelete={() => removeChapter(c)} />

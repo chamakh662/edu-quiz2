@@ -83,7 +83,7 @@ function TeacherResults() {
             {rows.length === 0 && <tr><td colSpan="6" className={styles.empty}>{results.length === 0 ? 'Aucun résultat.' : 'Aucun résultat ne correspond à votre recherche.'}</td></tr>}
             {rows.map((r) => (
               <tr key={r.attempt_id}>
-                <td><strong>{r.student_name}</strong><br /><small style={{ color: '#64748b' }}>{r.student_email}</small></td>
+                <td><strong>{r.student_name}</strong><br /><small className="text-slate-500">{r.student_email}</small></td>
                 <td>{r.level || '–'}</td>
                 <td>{r.test_title}</td>
                 <td><span className={`${styles.badge} ${badge(r.score)}`}>{r.score.toFixed(2)}/20</span></td>

@@ -85,17 +85,8 @@ class LoginSerializer(TokenObtainPairSerializer):
         write_only=True
     )
 
-    # Niveau choisi sur la page d'accueil (obligatoire pour un étudiant)
-    level = serializers.PrimaryKeyRelatedField(
-        queryset=Level.objects.all(),
-        required=False,
-        allow_null=True,
-        write_only=True
-    )
-
     def validate(self, attrs):
         selected_role = attrs.pop('role')
-        selected_level = attrs.pop('level', None)
 
         # Vérification email et mot de passe
         data = super().validate(attrs)
@@ -108,19 +99,6 @@ class LoginSerializer(TokenObtainPairSerializer):
                 "Le rôle sélectionné ne correspond pas à votre compte.",
                 code='wrong_role'
             )
-
-        # Vérification du niveau (étudiant uniquement)
-        if user.role == 'ETUDIANT':
-            if selected_level is None:
-                raise AuthenticationFailed(
-                    "Veuillez sélectionner votre niveau.",
-                    code='level_required'
-                )
-            if user.level_id != selected_level.id:
-                raise AuthenticationFailed(
-                    "Le niveau sélectionné ne correspond pas à votre niveau d'inscription.",
-                    code='wrong_level'
-                )
 
         # Vérification étudiant
         if user.role == 'ETUDIANT' and not user.is_staff:

@@ -84,7 +84,7 @@ function TeacherProfile() {
           <div className={styles.field}>
             <label htmlFor="em">Adresse e-mail</label>
             <input id="em" type="email" required {...f('email')} />
-            <small style={{ color: '#64748b' }}>C'est l'adresse que vous utilisez pour vous connecter.</small>
+            <small className="text-slate-500">C'est l'adresse que vous utilisez pour vous connecter.</small>
           </div>
           <button className={styles.btn} disabled={saving}><Save size={16} /> {saving ? 'Enregistrement…' : 'Enregistrer'}</button>
         </form>

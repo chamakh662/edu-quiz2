@@ -65,7 +65,7 @@ function ForgotPassword() {
             />
 
             {errorMsg && (
-              <p role="alert" style={{ color: '#d93025', fontSize: '0.9rem', margin: '4px 0' }}>
+              <p role="alert" className="text-[#d93025] text-[0.9rem] my-1">
                 {errorMsg}
               </p>
             )}

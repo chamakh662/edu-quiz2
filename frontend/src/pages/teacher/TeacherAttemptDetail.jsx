@@ -40,7 +40,7 @@ function TeacherAttemptDetail() {
     <div className={styles.page}>
       <div className={styles.title}>
         <div>
-          <Link to="/teacher/results" style={{ fontSize: 12, color: '#2563eb', textDecoration: 'none' }}><ArrowLeft size={12} /> Retour aux résultats</Link>
+          <Link to="/teacher/results" className="text-xs text-blue-600 no-underline"><ArrowLeft size={12} /> Retour aux résultats</Link>
           <h1>{data.student_name}</h1>
           <p>
             {data.student_email}{data.level ? ` · ${data.level}` : ''} · {data.test_title} · rendu le {fmt(data.submitted_at)}
@@ -66,8 +66,8 @@ function TeacherAttemptDetail() {
           <option value="skipped">Sans réponse</option>
           <option value="right">Bonnes réponses</option>
         </select>
-        <span style={{ fontSize: 12, color: '#64748b' }}>{shown.length} question(s) affichée(s)</span>
-      </div>
+        <span >{shown.length} question(s) affichée(s)</span>
+      </div>className="text-xs text-slate-500"
 
       {shown.length === 0 && <div className={styles.empty}>Aucune question dans cette catégorie.</div>}
 

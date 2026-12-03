@@ -91,7 +91,7 @@ function TeacherImportChapter() {
             <option value="">— Choisir un niveau —</option>
             {levels.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
           </select>
-          {levels.length === 0 && <small style={{ color: '#b45309' }}>Aucun niveau. Créez-en un dans « Cours ».</small>}
+          {levels.length === 0 && <small className="text-amber-700">Aucun niveau. Créez-en un dans « Cours ».</small>}
         </div>
 
         <div className={styles.field}>
@@ -100,7 +100,7 @@ function TeacherImportChapter() {
             <option value="">— Choisir une matière —</option>
             {levelSubjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          {levelId && levelSubjects.length === 0 && <small style={{ color: '#b45309' }}>Aucune matière pour ce niveau. Ajoutez-en une dans « Cours ».</small>}
+          {levelId && levelSubjects.length === 0 && <small className="text-amber-700">Aucune matière pour ce niveau. Ajoutez-en une dans « Cours ».</small>}
         </div>
 
         <div className={styles.field}>

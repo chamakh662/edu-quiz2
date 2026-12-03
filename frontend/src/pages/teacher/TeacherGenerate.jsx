@@ -86,7 +86,7 @@ function TeacherGenerate() {
             <option value="">— Choisir une matière —</option>
             {levelSubjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-          {levelId && levelSubjects.length === 0 && <small style={{ color: '#b45309' }}>Aucune matière dans ce niveau. Ajoutez-en dans « Cours ».</small>}
+          {levelId && levelSubjects.length === 0 && <small className="text-amber-700">Aucune matière dans ce niveau. Ajoutez-en dans « Cours ».</small>}
         </div>
 
         <div className={styles.field}>
@@ -99,8 +99,8 @@ function TeacherGenerate() {
               </option>
             ))}
           </select>
-          {subjectId && subjectChapters.length === 0 && <small style={{ color: '#b45309' }}>Aucun chapitre dans cette matière. Utilisez « Importer ».</small>}
-          {chapter && !chapter.course_pdf && <small style={{ color: '#b45309' }}>Ce chapitre n'a pas de PDF.</small>}
+          {subjectId && subjectChapters.length === 0 && <small className="text-amber-700">Aucun chapitre dans cette matière. Utilisez « Importer ».</small>}
+          {chapter && !chapter.course_pdf && <small className="text-amber-700">Ce chapitre n'a pas de PDF.</small>}
         </div>
 
         <div className={styles.grid2} style={{ gap: 14 }}>
@@ -117,7 +117,7 @@ function TeacherGenerate() {
         <button className={styles.btn} disabled={!canSubmit}>
           {loading ? <><Loader2 size={16} className={styles.spin} /> Génération en cours…</> : <><Sparkles size={16} /> Générer</>}
         </button>
-        {loading && <p style={{ fontSize: 12, color: '#64748b' }}>Cela peut prendre jusqu'à une minute, ne quittez pas la page.</p>}
+        {loading && <p className="text-xs text-slate-500">Cela peut prendre jusqu'à une minute, ne quittez pas la page.</p>}
       </form>
     </div>
   )

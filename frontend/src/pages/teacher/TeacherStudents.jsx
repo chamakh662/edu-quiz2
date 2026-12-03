@@ -141,7 +141,7 @@ function TeacherStudents() {
             )}
             {shown.map((s) => (
               <tr key={s.id}>
-                <td><strong>{fullName(s)}</strong><br /><small style={{ color: '#64748b' }}>{s.email}</small></td>
+                <td><strong>{fullName(s)}</strong><br /><small className="text-slate-500">{s.email}</small></td>
                 <td>{s.level_name || '–'}</td>
                 <td>{fmt(s.date_joined)}</td>
                 <td>

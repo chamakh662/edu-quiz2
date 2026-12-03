@@ -32,7 +32,7 @@ function QuestionEditor({ question, onSave, onCancel, adding = false }) {
         </select>
       </div>
       <label style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>Propositions (cochez la bonne réponse)</label>
-      <div style={{ marginTop: 8 }}>
+      <div className="mt-2">
         {options.map((o, i) => (
           <div key={i} className={styles.optEdit}>
             <input type="radio" name="correct" required checked={o.is_correct} onChange={() => setCorrect(i)} title="Bonne réponse" />
@@ -49,7 +49,7 @@ function QuestionEditor({ question, onSave, onCancel, adding = false }) {
         {adding && <button className={`${styles.btn} ${styles.btnGhost}`} value="again">Ajouter et en saisir une autre</button>}
         <button type="button" className={`${styles.btn} ${styles.btnGhost}`} onClick={onCancel}>{adding ? 'Fermer' : 'Annuler'}</button>
       </div>
-      <small style={{ color: '#b45309' }}>
+      <small className="text-amber-700">
         {adding ? 'Cochez la bonne réponse. La question sera ajoutée « à valider ».' : 'Une question modifiée doit être validée à nouveau.'}
       </small>
     </form>
@@ -91,7 +91,7 @@ function TeacherQuestions() {
     <div className={styles.page}>
       <div className={styles.title}>
         <div>
-          <Link to="/teacher/tests" style={{ fontSize: 12, color: '#2563eb', textDecoration: 'none' }}><ArrowLeft size={12} /> Retour aux tests</Link>
+          <Link to="/teacher/tests" className="text-xs text-blue-600 no-underline"><ArrowLeft size={12} /> Retour aux tests</Link>
           <h1>{data?.test_title || 'Test'}</h1>
           <p>
             {questions.length - pending.length}/{questions.length} questions validées ·{' '}
