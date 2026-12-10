@@ -40,8 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    'cloudinary_storage',          # doit être AVANT staticfiles
     'django.contrib.staticfiles',
-    'cloudinary',
+    'cloudinary',                  # APRÈS staticfiles
 
     'rest_framework',
     'corsheaders',
@@ -86,6 +87,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # Database
 # Sur Render : DATABASE_URL (fournie par Render Postgres)
 # En local   : variables DB_NAME, DB_USER, ... du fichier .env
@@ -136,7 +138,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (servis par WhiteNoise en production)
+# Media (Cloudinary) + Static (WhiteNoise)
 
 if os.getenv('CLOUDINARY_CLOUD_NAME'):
     CLOUDINARY_STORAGE = {
