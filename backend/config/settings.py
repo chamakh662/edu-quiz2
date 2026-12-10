@@ -40,9 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'cloudinary_storage',          # doit être AVANT staticfiles
     'django.contrib.staticfiles',
-    'cloudinary',                  # APRÈS staticfiles
+    'cloudinary',
 
     'rest_framework',
     'corsheaders',
