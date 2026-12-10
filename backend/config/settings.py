@@ -4,6 +4,7 @@ Django settings for config project.
 
 from pathlib import Path
 import os
+import cloudinary
 import dj_database_url
 from dotenv import load_dotenv
 
@@ -140,12 +141,13 @@ USE_TZ = True
 # Media (Cloudinary) + Static (WhiteNoise)
 
 if os.getenv('CLOUDINARY_CLOUD_NAME'):
-    CLOUDINARY_STORAGE = {
-        'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
-        'API_KEY': os.getenv('CLOUDINARY_API_KEY'),
-        'API_SECRET': os.getenv('CLOUDINARY_API_SECRET'),
-    }
-    DEFAULT_MEDIA_STORAGE = 'cloudinary_storage.storage.RawMediaCloudinaryStorage'
+    cloudinary.config(
+        cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'),
+        api_key=os.getenv('CLOUDINARY_API_KEY'),
+        api_secret=os.getenv('CLOUDINARY_API_SECRET'),
+        secure=True,
+    )
+    DEFAULT_MEDIA_STORAGE = 'config.storage.RawCloudinaryStorage'
 else:
     DEFAULT_MEDIA_STORAGE = 'django.core.files.storage.FileSystemStorage'
 
