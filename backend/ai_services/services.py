@@ -1,7 +1,21 @@
 import json
+import time
+
 from django.conf import settings
 from google import genai
-from google.genai import types
+from google.genai import errors, types
+
+# Models à essayer dans l'ordre : si le premier est surchargé, on passe au suivant
+MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+]
+
+RETRY_DELAYS = [2, 5]  # secondes entre les tentatives pour un même model
+
+
+class AIServiceBusy(Exception):
+    """Gemini est surchargé / indisponible après plusieurs tentatives."""
 
 
 def generate_questions_from_pdf(pdf_file, number_of_questions=10):
@@ -66,13 +80,34 @@ def generate_questions_from_pdf(pdf_file, number_of_questions=10):
     }}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=[pdf_part, prompt],
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2
-        )
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        temperature=0.2
     )
 
-    return json.loads(response.text)
+    last_error = None
+
+    for model in MODELS:
+        for attempt in range(len(RETRY_DELAYS) + 1):
+            try:
+                response = client.models.generate_content(
+                    model=model,
+                    contents=[pdf_part, prompt],
+                    config=config,
+                )
+                return json.loads(response.text)
+            except errors.ServerError as e:
+                # 5xx (503 UNAVAILABLE, etc.) : on réessaie, puis on change de model
+                last_error = e
+                if attempt < len(RETRY_DELAYS):
+                    time.sleep(RETRY_DELAYS[attempt])
+            except errors.ClientError as e:
+                # 429 (quota) : on passe au model suivant ; autres 4xx : vraie erreur
+                if getattr(e, "code", None) == 429:
+                    last_error = e
+                    break
+                raise
+
+    raise AIServiceBusy(
+        "Le service IA est occupé. Réessayez dans quelques minutes."
+    ) from last_error

@@ -8,7 +8,7 @@ from rest_framework import status
 
 from academics.models import Chapter
 from assessments.models import Test, Question, Option
-from .services import generate_questions_from_pdf
+from .services import generate_questions_from_pdf, AIServiceBusy
 from .permissions import IsTeacher
 
 logger = logging.getLogger(__name__)
@@ -175,6 +175,12 @@ def generate_questions_view(request):
             "total_questions": len(saved_questions),
             "questions": saved_questions
         }, status=201)
+
+    except AIServiceBusy:
+        return Response(
+            {"error": "Le service IA est occupé. Réessayez dans quelques minutes."},
+            status=503
+        )
 
     except Exception:
         logger.exception("Erreur generate_questions")
