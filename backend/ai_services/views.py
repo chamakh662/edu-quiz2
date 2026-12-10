@@ -1,3 +1,5 @@
+import logging
+
 from rest_framework.decorators import api_view, permission_classes
 from django.db import transaction
 from rest_framework.response import Response
@@ -8,6 +10,8 @@ from academics.models import Chapter
 from assessments.models import Test, Question, Option
 from .services import generate_questions_from_pdf
 from .permissions import IsTeacher
+
+logger = logging.getLogger(__name__)
 
 
 @api_view(['GET'])
@@ -42,7 +46,6 @@ def get_test_questions(request, test_id):
         "test_title": test.title,
         "questions": data
     }, status=status.HTTP_200_OK)
-
 
 
 @api_view(['POST'])
@@ -108,7 +111,7 @@ def generate_questions_view(request):
     # 5. Générer et enregistrer les questions
     try:
         result = generate_questions_from_pdf(
-            chapter.course_pdf.path,
+            chapter.course_pdf,
             number_of_questions
         )
 
@@ -174,10 +177,12 @@ def generate_questions_view(request):
         }, status=201)
 
     except Exception:
+        logger.exception("Erreur generate_questions")
         return Response(
             {"error": "Une erreur est survenue pendant la génération ou l'enregistrement."},
             status=500
         )
+
 
 @api_view(['PATCH'])
 @permission_classes([IsTeacher])
@@ -271,6 +276,7 @@ def update_question_view(request, question_id):
         }
     }, status=200)
 
+
 @api_view(['PATCH'])
 @permission_classes([IsTeacher])
 def validate_question_view(request, question_id):
@@ -289,6 +295,7 @@ def validate_question_view(request, question_id):
         }
     }, status=status.HTTP_200_OK)
 
+
 @api_view(['DELETE'])
 @permission_classes([IsTeacher])
 def delete_question_view(request, question_id):
@@ -300,6 +307,7 @@ def delete_question_view(request, question_id):
     return Response({
         "message": "Question supprimée avec succès."
     }, status=status.HTTP_200_OK)
+
 
 @api_view(['PATCH'])
 @permission_classes([IsTeacher])

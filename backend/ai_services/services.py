@@ -1,11 +1,10 @@
-
 import json
 from django.conf import settings
 from google import genai
 from google.genai import types
 
 
-def generate_questions_from_pdf(pdf_path, number_of_questions=10):
+def generate_questions_from_pdf(pdf_file, number_of_questions=10):
     if not 1 <= number_of_questions <= 50:
         raise ValueError(
             "Le nombre de questions doit être entre 1 et 50."
@@ -18,9 +17,16 @@ def generate_questions_from_pdf(pdf_path, number_of_questions=10):
         api_key=settings.GEMINI_API_KEY
     )
 
-    # Envoyer le PDF à Gemini
-    uploaded_file = client.files.upload(
-        file=pdf_path
+    # Lire le PDF depuis le storage (local ou Cloudinary)
+    pdf_file.open('rb')
+    try:
+        pdf_bytes = pdf_file.read()
+    finally:
+        pdf_file.close()
+
+    pdf_part = types.Part.from_bytes(
+        data=pdf_bytes,
+        mime_type='application/pdf'
     )
 
     prompt = f"""
@@ -62,7 +68,7 @@ def generate_questions_from_pdf(pdf_path, number_of_questions=10):
 
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
-        contents=[uploaded_file, prompt],
+        contents=[pdf_part, prompt],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             temperature=0.2
